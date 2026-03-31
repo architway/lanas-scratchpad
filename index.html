@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello from Lana</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d0d0d;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+    }
+    canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+    .card {
+      z-index: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,245,255,0.2);
+      border-radius: 16px;
+      padding: 3rem 4rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      animation: fadeUp 1s ease forwards;
+    }
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00f5ff, #bf00ff, #ff0080, #00f5ff);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: slide 4s linear infinite;
+    }
+    .subtitle { margin-top: 0.8rem; color: #aaa; font-size: 1rem; }
+    .badge {
+      margin-top: 1.5rem;
+      display: inline-block;
+      background: rgba(0,245,255,0.1);
+      border: 1px solid #00f5ff44;
+      color: #00f5ff;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px; height: 1rem;
+      background: #00f5ff;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes slide { 0% { background-position: 0% } 100% { background-position: 300% } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div class="card">
+    <h1>Hello, World! <span class="cursor"></span></h1>
+    <p class="subtitle">Written by Lana &mdash; directly inside your Codespace.</p>
+    <span class="badge">Browser-controlled &bull; Voice-orchestrated &bull; Cloud-powered</span>
+  </div>
+  <script>
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+    const cols = Math.floor(canvas.width / 22);
+    const drops = Array.from({ length: cols }, () => Math.random() * -50);
+    function drawMatrix() {
+      ctx.fillStyle = 'rgba(13,13,13,0.06)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#00f5ff18';
+      ctx.font = '14px monospace';
+      drops.forEach((y, i) => {
+        const char = String.fromCharCode(0x30A0 + Math.floor(Math.random() * 96));
+        ctx.fillText(char, i * 22, y * 22);
+        if (y * 22 > canvas.height && Math.random() > 0.97) drops[i] = 0;
+        drops[i] += 0.5;
+      });
+    }
+    setInterval(drawMatrix, 40);
+  </script>
+</body>
+</html>
